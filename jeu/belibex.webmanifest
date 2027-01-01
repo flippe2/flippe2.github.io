@@ -1,0 +1,24 @@
+{
+  "id": "/jeu/",
+  "name": "BéliBex · À la découverte de Bex",
+  "short_name": "BéliBex",
+  "lang": "fr-CH",
+  "start_url": "/jeu/",
+  "scope": "/jeu/",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#fff9eb",
+  "theme_color": "#143e68",
+  "icons": [
+    {
+      "src": "/jeu/ui/beli15-192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "/jeu/ui/beli15-512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ]
+}

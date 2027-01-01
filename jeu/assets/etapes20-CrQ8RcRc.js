@@ -1,0 +1,1 @@
+import{c as i}from"./calme17-BWXC5O3o.js";function n(e){let a;do a=e.next();while(!a.done);return a.value}async function s(){globalThis.scheduler?.yield?await scheduler.yield():await new Promise(e=>setTimeout(e,0)),await i()}async function o(e,a){let t;for(;!(t=e.next()).done;)await a();return t.value}export{s as b,o as p,n as w};

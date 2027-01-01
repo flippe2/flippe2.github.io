@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>BéliBex, le jeu vidéo</title>
+  
+  <link rel="icon" type="image/png" href="/jeu/ui/beli15-128.png">
+  <link rel="apple-touch-icon" href="/jeu/ui/beli15-192.png">
+  <link rel="manifest" href="/jeu/belibex.webmanifest">
+  <meta name="theme-color" content="#143e68">
+  <meta name="description" content="Joue avec Béli dans le vrai Bex en 3D : 16 missions et 42 cristaux de sel à retrouver, seul, en famille ou entre amis.">
+  <link rel="canonical" href="https://www.belibex.ch/jeu/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.belibex.ch/jeu/">
+  <meta property="og:title" content="BéliBex : joue dans le vrai Bex en 3D">
+  <meta property="og:description" content="16 missions et 42 cristaux de sel à retrouver avec Béli, seul, en famille ou entre amis.">
+  <meta property="og:image" content="https://www.belibex.ch/jeu/partage-jeu.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Béli mineur, cuisinier, pompier, pilote et conducteur de train devant le clocher de Bex, avec le logo BéliBex.">
+  <meta property="og:site_name" content="BéliBex">
+  <meta property="og:locale" content="fr_CH">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="BéliBex : joue dans le vrai Bex en 3D">
+  <meta name="twitter:description" content="16 missions et 42 cristaux de sel à retrouver avec Béli, seul, en famille ou entre amis.">
+  <meta name="twitter:image" content="https://www.belibex.ch/jeu/partage-jeu.jpg">
+  <meta name="twitter:image:alt" content="Béli mineur, cuisinier, pompier, pilote et conducteur de train devant le clocher de Bex, avec le logo BéliBex.">
+  <script type="module" crossorigin src="/jeu/assets/main-BzMwQvSk.js"></script>
+  <link rel="modulepreload" crossorigin href="/jeu/assets/modulepreload-polyfill-B5Qt9EMX.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/mobile12-CWlPrZp-.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/mobileHost14-Dhs-j2EG.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/preload-helper-BonOxl-O.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/profils15-CgAdyTpG.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/perimetre14-CZslHOu9.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/carnet15-BIqhD8P0.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/mesure-CpUf85aq.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/calme17-BWXC5O3o.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/save-TV792X5D.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/cadeau18-DFVmqNQW.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/reserve-CTKn3WQ6.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/packed-aqVrSOWM.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/solFrais-DSa8YDBy.js">
+  <link rel="modulepreload" crossorigin href="/jeu/assets/pas15-jxyFCNqb.js">
+  <link rel="stylesheet" crossorigin href="/jeu/assets/cadeau18-HmU2QYnu.css">
+  <link rel="stylesheet" crossorigin href="/jeu/assets/pas15-DqQgIJvz.css">
+  <link rel="stylesheet" crossorigin href="/jeu/assets/main-CtTmeUU7.css">
+  <link rel="stylesheet" crossorigin href="/jeu/assets/intro15-BUFu_-4t.css">
+</head>
+<body>
+  <div id="app"></div>
+  <div id="walking" aria-label="Déplacements">
+    <div id="stick" aria-label="Glisse pour avancer, jusqu’au bord pour courir"><i></i>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M44 12l6-5 6 5m-12 76 6 5 6-5M12 44l-5 6 5 6m76-12 5 6-5 6"/></svg>
+    </div>
+    <button id="centre" aria-label="Recentrer derrière Béli"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="10"/><path d="M16 2v6m0 16v6M2 16h6m16 0h6"/><circle cx="16" cy="16" r="3" fill="currentColor"/></svg></button>
+    <button id="leap" aria-label="Sauter, puis toucher à nouveau en l’air pour un double saut"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 16 16 6l10 10M16 7v15M7 27h18"/></svg><span>Saut</span></button>
+  </div>
+  <button id="restore-ui" aria-label="Afficher les commandes">Retour</button>
+
+  <div id="loading" data-title="En route pour Bex"><i id="loading-bar" hidden></i><strong id="loading-text">Béli prépare la balade…</strong></div>
+  <div id="welcome15" hidden></div>
+  <output id="save-warning15" role="alert" hidden>Sauvegarde locale indisponible. Exporte ta partie avant de quitter.</output>
+
+  <button id="tri-invite" hidden><kbd>Shift</kbd> Le grand tri de Béli</button>
+  <header id="hud-title">
+    <button type="button" id="family-town" aria-haspopup="dialog"></button>
+    <button id="open15" title="Mes aventures" aria-label="Mes aventures"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 3v18M11 7h6m-6 4h5"/></svg></button>
+    <button id="sound15" type="button" aria-label="Son du jeu" aria-pressed="false" title="Activer le son du jeu">
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/>
+        <path class="waves" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/>
+        <path class="mute" d="m16 9.5 5 5m0-5-5 5"/>
+      </svg>
+    </button>
+    <a id="missions-btn" href="/jeu/missions/" title="Missions spéciales"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff6d2" stroke="#8a5600" stroke-width="1.8" stroke-linejoin="round" d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9Z"/></svg>Missions</a>
+  </header>
+
+  <button id="exit-street" hidden>Revenir à Béli · R</button>
+  <button id="help-toggle" type="button" aria-label="Réglages et aide" aria-haspopup="dialog" aria-expanded="false" aria-controls="help" title="Réglages et aide"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" fill-rule="evenodd" d="M10.04 4.71L10.21 1.55L13.79 1.55L13.96 4.71L15.77 5.46L18.12 3.34L20.66 5.88L18.54 8.23L19.29 10.04L22.45 10.21L22.45 13.79L19.29 13.96L18.54 15.77L20.66 18.12L18.12 20.66L15.77 18.54L13.96 19.29L13.79 22.45L10.21 22.45L10.04 19.29L8.23 18.54L5.88 20.66L3.34 18.12L5.46 15.77L4.71 13.96L1.55 13.79L1.55 10.21L4.71 10.04L5.46 8.23L3.34 5.88L5.88 3.34L8.23 5.46ZM16.3 12a4.3 4.3 0 1 0-8.6 0 4.3 4.3 0 0 0 8.6 0Z"/></svg></button>
+  <!-- Sur téléphone, Béli ouvre ce menu : la barre du haut n'est plus affichée. -->
+  <dialog id="menu17" aria-label="Menu de Béli">
+    <a href="/jeu/missions/"><svg viewBox="0 0 24 24"><path fill="currentColor" stroke-width="1.5" d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.5l-5.9 3.1 1.2-6.5L2.5 9.5l6.6-.9Z"/></svg>Missions</a>
+    <button type="button" id="menu-book"><svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zM9 3v18M12 8h4M12 12h4"/></svg>Mes aventures</button>
+    <button type="button" id="menu-map"><svg viewBox="0 0 24 24"><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>Carte de Bex</button>
+    <button type="button" id="menu-family"><svg viewBox="0 0 24 24"><path d="M14 21v-2a6 6 0 0 0-12 0v2M12 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0M16 4a4 4 0 0 1 0 7.8M17 14a6 6 0 0 1 5 6v1"/></svg>Changer de joueur</button>
+  </dialog>
+  <dialog id="help" aria-labelledby="help-title" hidden>
+    <div class="ridge17">
+      <svg viewBox="0 0 520 112" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <circle cx="278" cy="66" r="36" fill="#ffdc68"/>
+        <path fill="#559bb8" d="M0 68 74 34 138 72 177 58 222 80 333 23 384 64 435 38 520 82V112H0Z"/>
+        <path fill="#f6ffff" d="m287 47 46-24 31 25-25-9-6 7-7-8-12 8-4-4Z"/>
+        <path fill="#257994" d="M0 85 70 67 179 90 221 84 263 91 385 60 520 87V112H0Z"/>
+        <path fill="#175577" d="M0 86Q92 64 190 95T404 81L520 73V112H0Z"/>
+        <path fill="#163f62" d="M0 90Q140 110 242 100L351 91 520 100V112H0Z"/>
+        <path fill="#163f62" d="m301 104 12-23h-5l8-15 8 15h-5l12 23zm-23 1 8-16h-3l6-11 6 11h-3l9 16zm186 0 9-20h-4l8-15 8 15h-4l10 20z"/>
+      </svg>
+      <h2 id="help-title">Réglages</h2>
+      <img data-face="/jeu/ui/collection15/foulard.webp" alt="">
+      <button id="help-close" aria-label="Fermer" autofocus>×</button>
+    </div>
+    <div id="options17">
+      <div class="mix17">
+        <button id="ambience" class="switch17" aria-pressed="false">
+          <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>Son du jeu<i></i>
+        </button>
+        <div id="music16">
+          <div><label for="music-track"><svg viewBox="0 0 24 24"><path d="M9 17V6l11-2v11M9 10l11-2"/><ellipse cx="6" cy="17" rx="3" ry="2.5"/><ellipse cx="17" cy="15" rx="3" ry="2.5"/></svg>Musique</label>
+          <select id="music-track"><option value="auto">Automatique</option><option value="off">Sans musique</option></select></div>
+          <div class="volume17"><input type="range" min="0" max="100" value="20" id="music-volume" aria-label="Volume de la musique">
+          <output id="music-level" for="music-volume">20 %</output></div>
+          <p id="music-status" role="status" hidden></p>
+        </div>
+        <button id="full17" class="switch17" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>Plein écran<i></i>
+        </button>
+      </div>
+      <div class="links17">
+        <button id="how17"><svg viewBox="0 0 24 24"><path d="M12 7Q8 4 2 6v13q5-2 10 1 5-3 10-1V6q-6-2-10 1v13"/></svg>Comment jouer ?</button>
+        <button id="rescue15"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><path d="m5 5 3.5 3.5M19 5l-3.5 3.5M5 19l3.5-3.5M19 19l-3.5-3.5"/></svg>Je suis coincé</button>
+        <button id="keys17"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3zM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></svg>Commandes et photo</button>
+      </div>
+    </div>
+    <div id="guide17" hidden>
+      <dl class="computer">
+        <div><dt>Marcher</dt><dd>Flèches · WASD · ZQSD</dd></div>
+        <div><dt>Courir</dt><dd>Ctrl + direction</dd></div>
+        <div><dt>Sauter</dt><dd>0 · deux fois pour le double saut</dd></div>
+        <div><dt>Agir</dt><dd>Shift (Maj)</dd></div>
+        <div><dt>Regarder</dt><dd>Clic glissé · molette pour zoomer</dd></div>
+        <div><dt>Carte et missions</dt><dd>M · N</dd></div>
+      </dl>
+      <dl class="on-phone">
+        <div><dt>Marcher</dt><dd>Glisse le joystick.</dd></div>
+        <div><dt>Courir</dt><dd>Pousse le joystick au bord.</dd></div>
+        <div><dt>Sauter</dt><dd>Touche la flèche jaune, puis encore une fois en l’air pour le double saut.</dd></div>
+        <div><dt>Agir</dt><dd>Touche le bouton qui apparaît, par exemple «&nbsp;Ouvrir la boîte&nbsp;».</dd></div>
+        <div><dt>Regarder</dt><dd>Glisse sur le décor. Pince pour zoomer.</dd></div>
+      </dl>
+      <div class="views17"><button id="street">Vue de rue</button><button id="pose">Portrait</button><button id="photo-mode">Photo</button></div>
+      <button id="back17">‹ Retour aux réglages</button>
+    </div>
+    <div id="walk-actions">
+      <a href="/jeu/"><svg viewBox="0 0 24 24"><path d="m2 11 10-8 10 8M5 9v12h5v-7h4v7h5V9"/></svg>Accueil</a>
+      <button id="resume17"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4v16l13-8Z"/></svg>Reprendre</button>
+    </div>
+  </dialog>
+  <output id="performance" hidden aria-live="off"></output>
+
+  <output id="trip-error" role="status" hidden>Quartier indisponible. Réessaie depuis la carte.</output>
+  <div id="travel" role="status" hidden>Préparation du quartier…</div>
+
+  <canvas id="minimap" width="300" height="248" role="button" tabindex="0" aria-label="Explorer la carte de Bex" aria-haspopup="dialog" title="Explorer Bex"></canvas>
+  <dialog id="atlas" aria-labelledby="atlas-title">
+    <div class="atlas-layout">
+      <div id="atlas-map"></div>
+      <section>
+        <header><div><small>BÉLIBEX</small><h2 id="atlas-title">Explorer Bex</h2></div>
+          <button id="atlas-close" type="button" aria-label="Fermer la carte" autofocus>×</button>
+        </header>
+        <p>Choisis un point bleu : Béli y va !</p>
+        <p id="atlas-treasure" hidden></p>
+        <div id="atlas-destinations"></div>
+
+      </section>
+    </div>
+  </dialog>
+
+</body>
+</html>

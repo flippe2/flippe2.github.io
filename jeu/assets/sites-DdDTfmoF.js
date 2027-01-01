@@ -1,0 +1,1 @@
+const t=[{name:"Le Glarey",x:627.54,z:-32.78,yaw:-.67,at:[624.67,-31.27],radius:6.5},{name:"Centre sportif",x:-139.101,z:-211.225,yaw:1.08,at:[-135.8,-211.6],radius:6.5},{name:"Grande Salle",x:-270,z:-69.7,yaw:2.03,at:[-264.4,-70.08],radius:9}];function r({x:n,z:e}){return t.findIndex(a=>Math.abs(n-a.x)<a.radius&&Math.hypot(n-a.x,e-a.z)<a.radius)}export{r as n,t as s};

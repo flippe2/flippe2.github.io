@@ -1,0 +1,1 @@
+const s={walk:6.5,run:13.5,stickWalk:5.2,stickRun:9.5},o={walk:4.2,run:8.5},c=5.42,K=t=>t>6.5+1.3;function a(t){const n=Math.min(1,Math.max(0,(t-6.5)/7));return n*n*(3-2*n)}function r(t){return 1.95+1.3*a(t)}export{c as f,a as g,K as i,o as m,r as s,s as t};
